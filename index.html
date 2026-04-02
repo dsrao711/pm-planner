@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Month Exceptional PM Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.15);
+  --text: #1A1916;
+  --text-muted: #6B6860;
+  --text-faint: #A8A59E;
+  --p1: #534AB7; --p1-bg: #EEEDFE; --p1-muted: #AFA9EC;
+  --p2: #0F6E56; --p2-bg: #E1F5EE; --p2-muted: #5DCAA5;
+  --p3: #993C1D; --p3-bg: #FAECE7; --p3-muted: #F0997B;
+  --p4: #854F0B; --p4-bg: #FAEEDA; --p4-muted: #EF9F27;
+  --p5: #185FA5; --p5-bg: #E6F1FB; --p5-muted: #85B7EB;
+  --p6: #993556; --p6-bg: #FBEAF0; --p6-muted: #ED93B1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  padding: 48px 40px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.header-title em {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+.overall-progress {
+  text-align: right;
+}
+
+.overall-pct {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.overall-label {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* MONTH NAV */
+.month-nav {
+  display: flex;
+  gap: 0;
+  margin-top: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+.month-tab {
+  flex: 1;
+  padding: 10px 8px 10px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border);
+  transition: all 0.15s;
+  position: relative;
+}
+
+.month-tab:last-child { border-right: none; }
+.month-tab:hover { background: var(--surface); color: var(--text); }
+
+.month-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.month-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0;
+}
+
+.month-tab[data-p="1"].active::after { background: var(--p1); }
+.month-tab[data-p="2"].active::after { background: var(--p2); }
+.month-tab[data-p="3"].active::after { background: var(--p3); }
+.month-tab[data-p="4"].active::after { background: var(--p4); }
+.month-tab[data-p="5"].active::after { background: var(--p5); }
+.month-tab[data-p="6"].active::after { background: var(--p6); }
+
+.tab-month { display: block; font-size: 10px; color: var(--text-faint); font-weight: 400; margin-bottom: 1px; text-transform: uppercase; letter-spacing: 0.06em; }
+.tab-pct { display: block; font-size: 10px; color: var(--text-faint); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+/* MAIN */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* PHASE HERO */
+.phase-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding: 28px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.phase-hero.p1::before { background: var(--p1); }
+.phase-hero.p2::before { background: var(--p2); }
+.phase-hero.p3::before { background: var(--p3); }
+.phase-hero.p4::before { background: var(--p4); }
+.phase-hero.p5::before { background: var(--p5); }
+.phase-hero.p6::before { background: var(--p6); }
+
+.phase-num-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 56px;
+  line-height: 1;
+  opacity: 0.12;
+  font-style: italic;
+}
+
+.phase-hero-body { }
+
+.phase-hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+.phase-hero-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.phase-progress-block {
+  text-align: right;
+  min-width: 80px;
+}
+
+.phase-pct-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.phase-pct-label {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.phase-progress-bar {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.phase-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.phase-hero.p1 .phase-pct-num { color: var(--p1); }
+.phase-hero.p2 .phase-pct-num { color: var(--p2); }
+.phase-hero.p3 .phase-pct-num { color: var(--p3); }
+.phase-hero.p4 .phase-pct-num { color: var(--p4); }
+.phase-hero.p5 .phase-pct-num { color: var(--p5); }
+.phase-hero.p6 .phase-pct-num { color: var(--p6); }
+
+.phase-hero.p1 .phase-progress-fill { background: var(--p1); }
+.phase-hero.p2 .phase-progress-fill { background: var(--p2); }
+.phase-hero.p3 .phase-progress-fill { background: var(--p3); }
+.phase-hero.p4 .phase-progress-fill { background: var(--p4); }
+.phase-hero.p5 .phase-progress-fill { background: var(--p5); }
+.phase-hero.p6 .phase-progress-fill { background: var(--p6); }
+
+/* GOAL CARD */
+.goal-card {
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.goal-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.goal-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.goal-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.goal-card.p1 { background: var(--p1-bg); border-color: var(--p1-muted); }
+.goal-card.p1 .goal-label { color: var(--p1); }
+.goal-card.p2 { background: var(--p2-bg); border-color: var(--p2-muted); }
+.goal-card.p2 .goal-label { color: var(--p2); }
+.goal-card.p3 { background: var(--p3-bg); border-color: var(--p3-muted); }
+.goal-card.p3 .goal-label { color: var(--p3); }
+.goal-card.p4 { background: var(--p4-bg); border-color: var(--p4-muted); }
+.goal-card.p4 .goal-label { color: var(--p4); }
+.goal-card.p5 { background: var(--p5-bg); border-color: var(--p5-muted); }
+.goal-card.p5 .goal-label { color: var(--p5); }
+.goal-card.p6 { background: var(--p6-bg); border-color: var(--p6-muted); }
+.goal-card.p6 .goal-label { color: var(--p6); }
+
+/* SECTIONS */
+.section { margin-bottom: 24px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+  padding-left: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.task-list { display: flex; flex-direction: column; gap: 6px; }
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+}
+
+.task:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.task.done {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+.task.done .task-text {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  background: white;
+}
+
+.task.done .checkbox {
+  background: #22C55E;
+  border-color: #22C55E;
+}
+
+.checkmark {
+  display: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.task.done .checkmark { display: block; }
+
+.task-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.tag-ai { background: var(--p1-bg); color: var(--p1); }
+.tag-habit { background: var(--p2-bg); color: var(--p2); }
+.tag-learn { background: var(--p3-bg); color: var(--p3); }
+.tag-build { background: var(--p4-bg); color: var(--p4); }
+.tag-public { background: var(--p6-bg); color: var(--p6); }
+
+/* FOOTER STATS */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-card {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 600px) {
+  .header { padding: 24px 16px 20px; }
+  .header-title { font-size: 24px; }
+  .month-nav { gap: 0; }
+  .month-tab { font-size: 10px; padding: 8px 4px; }
+  .main { padding: 24px 16px 60px; }
+  .phase-hero { grid-template-columns: 1fr auto; }
+  .phase-num-big { display: none; }
+  .stats-bar { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <h1 class="header-title">6 months to become an<br><em>exceptional PM</em></h1>
+      <p class="header-subtitle">Your personal planner — check off as you go</p>
+    </div>
+    <div class="overall-progress">
+      <div class="overall-pct" id="overall-pct">0%</div>
+      <div class="overall-label">Overall</div>
+    </div>
+  </div>
+  <div class="month-nav" id="month-nav"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<script>
+const PHASES = [
+  { id:1, label:"Month 1", title:"Sharpen the craft", sub:"Close all foundation gaps. Build your AI operating system.",
+    goal:"By end of month 1: every output you produce — PRD, ticket, strategy doc — should be noticeably sharper than what you wrote 30 days ago. AI should be saving you at least 5 hours a week.",
+    sections:[
+      { label:"AI operating system", tasks:[
+        { t:"Set up your daily AI workflow: Claude for thinking, Perplexity for research, ChatGPT for drafting", tag:"ai" },
+        { t:"Write 3 PRDs using AI — then manually rewrite what AI got wrong. Learn where to trust it and where not to", tag:"ai" },
+        { t:"Build a prompt library: 10 prompts you use every week (PRD section, success metrics, edge cases, user stories)", tag:"ai" },
+        { t:"Use AI to generate competitive analysis for LehLah and Luna — then validate with real data", tag:"ai" },
+      ]},
+      { label:"Craft fundamentals", tasks:[
+        { t:"Audit your last 5 PRDs — score each section: problem statement, success metrics, edge cases, risks", tag:"learn" },
+        { t:"Write one 'clean' PRD from scratch (no tickets, just pure thinking) on a product you admire", tag:"learn" },
+        { t:"Learn the RICE and ICE prioritization frameworks — apply them to your current LehLah backlog", tag:"learn" },
+        { t:"Set up a daily 20-min habit: use any product critically — ask why they built it this way, what they traded off", tag:"habit" },
+      ]},
+      { label:"Metrics foundation", tasks:[
+        { t:"Define 5 core metrics for LehLah and 5 for Luna — DAU, activation rate, D7 retention, GMV, conversion", tag:"learn" },
+        { t:"Set up a weekly metrics review ritual — every Friday, check 3 key numbers and write 2 sentences of interpretation", tag:"habit" },
+      ]},
+    ]
+  },
+  { id:2, label:"Month 2", title:"Go deep on data", sub:"Become dangerous with numbers. Kill gut-feel-only decisions.",
+    goal:"By end of month 2: you should be able to look at any metric, spot an anomaly, form a hypothesis, and design an experiment — without needing anyone else in the room.",
+    sections:[
+      { label:"Data literacy", tasks:[
+        { t:"Learn SQL basics — enough to write simple queries on your analytics replica DB (SELECT, WHERE, GROUP BY, JOIN)", tag:"learn" },
+        { t:"Complete one SQL course: Mode Analytics SQL Tutorial (free, practical, PM-focused)", tag:"learn" },
+        { t:"Run 3 real queries on LehLah data — answer 3 questions you currently don't know the answer to", tag:"build" },
+        { t:"Build a simple funnel analysis: where do users drop off in LehLah's onboarding? What's the % at each step?", tag:"build" },
+      ]},
+      { label:"Experimentation", tasks:[
+        { t:"Learn A/B testing basics: statistical significance, sample size, p-values — no math needed, just conceptual", tag:"learn" },
+        { t:"Design (don't run yet) one A/B test for LehLah — hypothesis, variants, primary metric, guard metrics, duration", tag:"build" },
+        { t:"Study 3 failed product experiments from companies like Airbnb, Spotify, Notion — what did the data tell them?", tag:"learn" },
+      ]},
+      { label:"Data storytelling", tasks:[
+        { t:"Practice: take one week of data, write a 3-paragraph 'what happened and why' narrative for your team", tag:"habit" },
+        { t:"Learn to build one clean dashboard in Metabase or Looker Studio — 5 cards, nothing more", tag:"build" },
+      ]},
+    ]
+  },
+  { id:3, label:"Month 3", title:"Build business acumen", sub:"Think like a founder. Connect every decision to revenue.",
+    goal:"By end of month 3: when you propose a feature, you should be able to answer — what's the revenue impact, cost, payback period, and why this beats the 10 other things we could build?",
+    sections:[
+      { label:"Business fundamentals", tasks:[
+        { t:"Read '7 Powers' by Hamilton Helmer — take notes on which power applies to LehLah and Luna", tag:"learn" },
+        { t:"Map LehLah's unit economics: what does it cost to acquire one creator, how much revenue do they generate?", tag:"build" },
+        { t:"Study 3 business model deep-dives: Zepto, Meesho, and one influencer marketing platform (AspireIQ/Grin)", tag:"learn" },
+        { t:"Learn contribution margin, LTV, CAC, payback period — connect each to one decision you've made recently", tag:"learn" },
+      ]},
+      { label:"GTM and pricing", tasks:[
+        { t:"Map LehLah's full GTM motion: acquisition channel, activation trigger, first value moment, retention lever", tag:"build" },
+        { t:"Study pricing of 3 SaaS tools you use — understand freemium, usage-based, and seat-based models", tag:"learn" },
+        { t:"Write a 1-page 'business case' for one LehLah feature — projected impact, cost, and decision recommendation", tag:"build" },
+      ]},
+      { label:"Market and competition", tasks:[
+        { t:"Build a competitive landscape map for LehLah — 5 competitors, what they're good at, where the gap is", tag:"build" },
+        { t:"Identify LehLah's top 3 moats (or where they need to be built) — write a 200-word argument", tag:"build" },
+      ]},
+    ]
+  },
+  { id:4, label:"Month 4", title:"Develop taste & judgment", sub:"The rarest skill. Train it deliberately.",
+    goal:"By end of month 4: you should be able to evaluate any product or feature decision in under 5 minutes with a clear, structured opinion — and be willing to defend it out loud.",
+    sections:[
+      { label:"Product taste", tasks:[
+        { t:"Do a weekly 'teardown' — pick one product, spend 30 min using it, write 5 things they got right and 2 wrong", tag:"habit" },
+        { t:"Study 5 famous 'nos' in product history — why did Twitter not build groups, why did Apple kill the stylus?", tag:"learn" },
+        { t:"For every feature on your roadmap this month, write a 'why we're NOT building X' doc before saying yes", tag:"build" },
+        { t:"Read 'The Design of Everyday Things' by Don Norman — apply one insight to LehLah's UX this month", tag:"learn" },
+      ]},
+      { label:"Judgment under ambiguity", tasks:[
+        { t:"Practice: take 3 real product decisions you're facing and write out your reasoning tree before deciding", tag:"habit" },
+        { t:"Do one 'pre-mortem' per month — assume a feature fails in 6 months. Write down exactly why it would fail", tag:"habit" },
+        { t:"Find one thing to kill or deprioritize on the LehLah roadmap. Write the argument. Present it to your team", tag:"build" },
+      ]},
+      { label:"Storytelling", tasks:[
+        { t:"Write one internal strategy doc that tells a story — problem, insight, options, recommendation, risks", tag:"build" },
+        { t:"Present one complex product decision to a non-technical stakeholder — refine until they immediately get it", tag:"build" },
+      ]},
+    ]
+  },
+  { id:5, label:"Month 5", title:"Build in public", sub:"Your thinking becomes your brand. Start now.",
+    goal:"By end of month 5: you should have published at least 8 pieces of public content. Your first 100 followers who care about PM and AI should know your name.",
+    sections:[
+      { label:"Content foundation", tasks:[
+        { t:"Pick your format: LinkedIn posts (broadest reach in India), newsletter (deeper), or both — commit to one primary", tag:"public" },
+        { t:"Write your first post: one decision you made at LehLah, what you learned, what you'd do differently", tag:"public" },
+        { t:"Post 2x per week — alternate: product teardowns, lessons from work, AI for PMs, case studies", tag:"public" },
+        { t:"Set up a simple Notion portfolio page — 2 case studies from LehLah and Luna with metrics", tag:"build" },
+      ]},
+      { label:"Network building", tasks:[
+        { t:"Comment meaningfully on 5 posts per week from PMs at companies you admire — add a real point of view", tag:"habit" },
+        { t:"DM 3 senior PMs you respect — not to ask for a job, but to ask one sharp question about their product thinking", tag:"habit" },
+        { t:"Join 2 PM communities: Lenny's Slack or any active India PM group — contribute, don't lurk", tag:"habit" },
+      ]},
+      { label:"Case study documentation", tasks:[
+        { t:"Write a full case study on the Luna Data CRM build — problem, decisions, tradeoffs, what shipped, learnings", tag:"build" },
+        { t:"Write a case study on LehLah's creator activation flow — with metrics before and after any changes", tag:"build" },
+      ]},
+    ]
+  },
+  { id:6, label:"Month 6", title:"Position and apply", sub:"You are now ready for top-tier roles. Make the move.",
+    goal:"By end of month 6: you should have a sharp positioning statement, a portfolio that speaks for itself, and active conversations with at least 3 companies worth joining.",
+    sections:[
+      { label:"Interview readiness", tasks:[
+        { t:"Prepare 5 deep 'tell me about a time' stories using STAR — each 3 minutes long, zero filler", tag:"learn" },
+        { t:"Practice product design questions: 'Design X for Y' — do 10 of these out loud, record yourself", tag:"learn" },
+        { t:"Practice metrics questions: 'How would you measure success of Z?' — prepare 5 different product types", tag:"learn" },
+        { t:"Do 2 mock interviews with senior PMs — ask for brutal feedback on your reasoning clarity", tag:"build" },
+      ]},
+      { label:"Positioning", tasks:[
+        { t:"Write your PM positioning statement: who you are, what you've built, what makes you different (2 sentences max)", tag:"build" },
+        { t:"Update LinkedIn with your portfolio, 2 case studies, and public content linked — rewrite your headline", tag:"public" },
+        { t:"Identify your top 10 target companies — map each to why you'd be great for them specifically", tag:"build" },
+      ]},
+      { label:"Active outreach", tasks:[
+        { t:"Reach out to a PM or EM at Atlassian India — not to apply, to have a conversation about their product challenges", tag:"public" },
+        { t:"Apply to 5 roles at remote-first companies (Postman, BrowserStack, Chargebee, Notion, Linear) with tailored notes", tag:"build" },
+        { t:"Track every application — follow up once after 10 days, move on after 20", tag:"habit" },
+      ]},
+    ]
+  },
+];
+
+const TAG_MAP = { ai:'AI', habit:'Habit', learn:'Learn', build:'Build', public:'Public' };
+const TAG_CLASS = { ai:'tag-ai', habit:'tag-habit', learn:'tag-learn', build:'tag-build', public:'tag-public' };
+let current = 1;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('pm6m_v2') || '{}'); } catch(e) {}
+
+function key(p,s,t) { return `${p}-${s}-${t}`; }
+
+function pct(pid) {
+  const ph = PHASES.find(x=>x.id===pid);
+  let tot=0, done=0;
+  ph.sections.forEach((s,si)=>s.tasks.forEach((_,ti)=>{tot++;if(saved[key(pid,si,ti)])done++;}));
+  return tot ? Math.round(done/tot*100) : 0;
+}
+
+function overallPct() {
+  let tot=0, done=0;
+  PHASES.forEach(ph=>ph.sections.forEach((s,si)=>s.tasks.forEach((_,ti)=>{tot++;if(saved[key(ph.id,si,ti)])done++;})));
+  return tot ? Math.round(done/tot*100) : 0;
+}
+
+function save() {
+  try { localStorage.setItem('pm6m_v2', JSON.stringify(saved)); } catch(e) {}
+}
+
+function toggle(k) {
+  saved[k] = !saved[k];
+  save();
+  renderAll();
+}
+
+function renderNav() {
+  const nav = document.getElementById('month-nav');
+  nav.innerHTML = PHASES.map(p=>{
+    const pc = pct(p.id);
+    return `<button class="month-tab${p.id===current?' active':''}" data-p="${p.id}" onclick="switchPhase(${p.id})">
+      <span class="tab-month">Month ${p.id}</span>
+      <strong>${p.title.split(' ').slice(0,2).join(' ')}</strong>
+      ${pc>0?`<span class="tab-pct">${pc}%</span>`:''}
+    </button>`;
+  }).join('');
+}
+
+function renderMain() {
+  const p = PHASES.find(x=>x.id===current);
+  const pc = pct(current);
+  let done_tasks=0, total_tasks=0;
+  p.sections.forEach((s,si)=>s.tasks.forEach((_,ti)=>{total_tasks++;if(saved[key(current,si,ti)])done_tasks++;}));
+
+  let html = `
+  <div class="phase-hero p${current}">
+    <div class="phase-num-big">0${current}</div>
+    <div class="phase-hero-body">
+      <div class="phase-hero-title">${p.title}</div>
+      <div class="phase-hero-sub">${p.sub}</div>
+    </div>
+    <div class="phase-progress-block">
+      <div class="phase-pct-num">${pc}%</div>
+      <div class="phase-pct-label">${done_tasks}/${total_tasks} done</div>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" style="width:${pc}%"></div></div>
+    </div>
+  </div>
+
+  <div class="goal-card p${current}">
+    <div class="goal-icon">&#9679;</div>
+    <div>
+      <div class="goal-label">Month ${current} goal</div>
+      <div class="goal-text">${p.goal}</div>
+    </div>
+  </div>
+  `;
+
+  p.sections.forEach((s,si)=>{
+    html+=`<div class="section">
+      <div class="section-label">${s.label}</div>
+      <div class="task-list">`;
+    s.tasks.forEach((t,ti)=>{
+      const k=key(current,si,ti);
+      const done=saved[k]?'done':'';
+      html+=`<div class="task ${done}" onclick="toggle('${k}')">
+        <div class="checkbox"><span class="checkmark">&#10003;</span></div>
+        <span class="task-text">${t.t}</span>
+        <span class="tag ${TAG_CLASS[t.tag]||''}">${TAG_MAP[t.tag]||t.tag}</span>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+
+  // stats bar
+  html+=`<div class="stats-bar">`;
+  PHASES.forEach(ph=>{
+    const p2=pct(ph.id);
+    html+=`<div class="stat-card" onclick="switchPhase(${ph.id})" style="cursor:pointer">
+      <div class="stat-num" style="color:var(--p${ph.id})">${p2}%</div>
+      <div class="stat-label">M${ph.id}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+
+  document.getElementById('main').innerHTML = html;
+}
+
+function renderAll() {
+  document.getElementById('overall-pct').textContent = overallPct() + '%';
+  renderNav();
+  renderMain();
+}
+
+function switchPhase(id) {
+  current = id;
+  renderAll();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+renderAll();
+</script>
+</body>
+</html>
